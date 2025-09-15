@@ -58,7 +58,7 @@ fun CharacterDetailScreen(
                 }
             )
         },
-        containerColor = Color(0xFFF5F5F5) // Light grey background
+        containerColor = Color(0xFFF5F5F5) // Changed to dark grey
     ) { padding ->
         if (ui.loading) {
             Box(

@@ -22,7 +22,7 @@ class CharacterListViewModel @Inject constructor(
             .flatMapLatest { repo.pager(it).flow }
             .cachedIn(viewModelScope)
 
-    fun search(text: String) {
-        query.value = text.ifBlank { null }
+    fun search(text: String?) {
+        query.value = text?.takeIf { it.isNotBlank() } // Fix: ensure null when blank
     }
 }

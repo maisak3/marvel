@@ -3,6 +3,7 @@ package com.example.marvel.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -26,27 +27,53 @@ fun CharacterListScreen(
 ) {
     val items = viewModel.characters.collectAsLazyPagingItems()
     var query by remember { mutableStateOf("") }
+    var showSearchField by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { 
-                    Text(
-                        "MARVEL",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold
-                    )
+                    if (showSearchField) {
+                        TextField(
+                            value = query,
+                            onValueChange = {
+                                query = it
+                                viewModel.search(it.ifBlank { null }) // Fix: pass null when empty
+                            },
+                            singleLine = true,
+                            placeholder = { Text("Search characters") },
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                focusedTextColor = Color.White,
+                                unfocusedTextColor = Color.White
+                            )
+                        )
+                    } else {
+                        Text(
+                            "MARVEL",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Black  // Changed from Red to Black
+                    containerColor = Color.Black
                 ),
                 actions = {
-                    IconButton(onClick = { /* Handle search click */ }) {
+                    IconButton(onClick = { 
+                        showSearchField = !showSearchField
+                        if (!showSearchField) {
+                            query = ""
+                            viewModel.search(null) // Fix: pass null to reset search
+                        }
+                    }) {
                         Icon(
-                            Icons.Default.Search, 
-                            contentDescription = "Search",
-                            tint = Color.Red  // Changed from White to Red
+                            if (showSearchField) Icons.Default.Close else Icons.Default.Search,
+                            contentDescription = if (showSearchField) "Close Search" else "Search",
+                            tint = Color.Red
                         )
                     }
                 }
