@@ -1,3 +1,22 @@
 <resources>
-    <string name="app_name">marvel</string>
+    <string name="app_name">Marvel</string>
+    <string name="character_details">Character Details</string>
+    <string name="loading">Loading...</string>
+    <string name="error_loading">Error loading data</string>
+    <string name="retry">Retry</string>
+    <string name="search">Search</string>
+    <string name="comics">Comics</string>
+    <string name="series">Series</string>
+    <string name="stories">Stories</string>
+    <string name="events">Events</string>
+    <string name="expand">Expand</string>
+    <string name="collapse">Collapse</string>
+    <string name="back">Back</string>
+    <string name="loading_characters">Loading Marvel characters...</string>
+    <string name="loading_character_details">Loading character details...</string>
+    <string name="loading_additional_content">Loading additional content...</string>
+    <string name="character_not_found">Character not found</string>
+    <string name="unknown_error">Unknown error occurred</string>
+    <string name="failed_to_load_characters">Failed to load characters</string>
+    <string name="marvel_characters">Marvel Characters</string>
 </resources>

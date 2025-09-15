@@ -2,6 +2,9 @@ package com.example.marvel.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+val MarvelRed = Color(0xFFED1D24)
+val MarvelDarkRed = Color(0xFFB71C1C)
+
 val Purple80 = Color(0xFFD0BCFF)
 val PurpleGrey80 = Color(0xFFCCC2DC)
 val Pink80 = Color(0xFFEFB8C8)
